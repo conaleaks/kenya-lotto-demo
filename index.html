@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#00214a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>My Lotto Kenya — Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- Meta Pixel Code -->
+  <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '2292653381563861');
+    fbq('init', '1071297935227956');
+    fbq('track', 'PageView');
+  </script>
+  <noscript>
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=2292653381563861&ev=PageView&noscript=1" alt="">
+    <img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1071297935227956&ev=PageView&noscript=1" alt="">
+  </noscript>
+  <!-- End Meta Pixel Code -->
+</head>
+<body>
+  <div class="site-bg"></div>
+
+  <header class="site-header">
+    <img src="assets/brand.png" alt="My Lotto Kenya" class="site-logo">
+  </header>
+
+  <!-- Step 0: Age Verification -->
+  <section id="step-age" class="step active">
+    <div class="form-panel form-panel-center">
+      <img src="assets/logo.png" alt="LOTTO" class="logo-main">
+      <h1 class="hero-title">Spin<br>&amp; Win</h1>
+      <p class="hero-sub">Cash Wheel — Get a chance to WIN up to KSh 100,000</p>
+      <div class="age-gate">
+        <p class="age-question">Are you 18 years or older?</p>
+        <div class="btn-row">
+          <button class="btn btn-pill" id="btn-age-yes">Yes, I'm 18+</button>
+          <button class="btn btn-pill-outline" id="btn-age-no">No</button>
+        </div>
+      </div>
+      <p class="disclaimer">All winnings on LOTTO are subject to 5% Tax. Play responsibly.</p>
+    </div>
+  </section>
+
+  <!-- Step 1: Phone + Name -->
+  <section id="step-phone" class="step step-centered">
+    <div class="form-panel form-panel-center form-panel-narrow">
+      <span class="step-badge">Step 1 of 3</span>
+      <h2>Play straight from M-Pesa!</h2>
+      <p class="subtitle">Enter your details to continue.</p>
+      <form id="form-phone" class="form_pp form-stack">
+        <label class="field-label" for="name">Full name</label>
+        <input type="text" id="name" name="name" class="field-input" placeholder="Your name" autocomplete="name" required>
+
+        <label class="field-label" for="phone">Phone number</label>
+        <div class="country_code">
+          <span class="label">+254</span>
+          <input type="tel" id="phone" name="phone" placeholder="712345678" maxlength="9" inputmode="numeric" autocomplete="tel-national" required>
+        </div>
+        <p class="form-error" id="phone-error" role="alert"></p>
+        <p class="hint">9 digits starting with 7</p>
+        <button type="submit" class="btn btn-pill btn-full">Continue</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Step 2: Daily Draw -->
+  <section id="step-prize" class="step step-centered">
+    <div class="form-panel form-panel-center form-panel-narrow">
+      <span class="step-badge">Step 2 of 3</span>
+      <div class="draw-showcase">
+        <h2>Daily Draw</h2>
+        <img src="assets/179.jpg" alt="Daily Draw" class="draw-image">
+      </div>
+      <button type="button" class="btn btn-pill btn-full" id="btn-prize-next">Start</button>
+    </div>
+  </section>
+
+  <!-- Step 3: Spin -->
+  <section id="step-spin" class="step step-full step-centered">
+    <div class="form-panel form-panel-wide">
+      <span class="step-badge">Step 3 of 3</span>
+      <div class="wheel-hero">
+        <span class="wheel-hero-spin">Spin</span>
+        <span class="wheel-hero-win">&amp; Win</span>
+        <span class="wheel-hero-sub">Cash Wheel</span>
+      </div>
+
+      <div class="summary-bar">
+        <div class="summary-item"><span>Name</span><strong id="sum-name">—</strong></div>
+        <div class="summary-item"><span>Phone</span><strong id="sum-phone">—</strong></div>
+        <div class="summary-item"><span>Draw</span><strong id="sum-prize">Daily Draw</strong></div>
+      </div>
+
+      <div class="wheel-container">
+        <div class="wheel-ring">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheel-canvas"></canvas>
+          <div class="wheel-center" id="wheel-draw-name">
+            <span class="wheel-center-label">Daily Draw</span>
+          </div>
+        </div>
+        <button type="button" class="btn btn-spin" id="btn-spin">
+          <span class="spin-text">SPIN NOW</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Withdraw -->
+  <section id="step-withdraw" class="step step-centered">
+    <div class="form-panel form-panel-center form-panel-narrow">
+      <div class="withdraw-icon">💰</div>
+      <h2>Withdraw winnings</h2>
+      <p class="withdraw-amount" id="withdraw-amount">KSh 40,000</p>
+      <p class="subtitle">Transfer to your M-Pesa account</p>
+      <div class="withdraw-details">
+        <div class="withdraw-row"><span>Name</span><strong id="wd-name">—</strong></div>
+        <div class="withdraw-row"><span>M-Pesa</span><strong id="wd-phone">—</strong></div>
+        <div class="withdraw-row"><span>Amount</span><strong id="wd-amount">KSh 40,000</strong></div>
+      </div>
+      <p class="withdraw-tax">Subject to 5% tax deduction</p>
+      <button type="button" class="btn btn-pill btn-full" id="btn-withdraw">Withdraw to M-Pesa</button>
+
+      <div class="withdraw-processing hidden" id="withdraw-processing">
+        <div class="withdraw-spinner"></div>
+        <p>Processing withdrawal to M-Pesa...</p>
+      </div>
+
+      <div class="withdraw-error hidden" id="withdraw-error">
+        <div class="error-icon">⚠️</div>
+        <h3>Withdrawal failed</h3>
+        <p>Your account is not verified. Please verify your M-Pesa account to receive your winnings.</p>
+        <button type="button" class="btn btn-pill btn-full" id="btn-verify">Verify Account</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verify Account -->
+  <section id="step-verify" class="step step-verify">
+    <div class="form-panel verify-panel">
+      <span class="step-badge verify-badge">Account Verification</span>
+
+      <div class="verify-summary">
+        <div class="verify-blocked">
+          <span class="verify-blocked-label">Blocked amount</span>
+          <strong class="verify-blocked-value" id="verify-amount">KSh 40,000</strong>
+        </div>
+        <div class="withdraw-details verify-details">
+          <div class="withdraw-row"><span>Name</span><strong id="verify-name">—</strong></div>
+          <div class="withdraw-row"><span>M-Pesa</span><strong id="verify-phone">—</strong></div>
+        </div>
+      </div>
+
+      <div class="verify-video-wrap">
+        <h2>How to verify your account</h2>
+        <p class="subtitle verify-video-sub">Watch the video below to unlock your withdrawal.</p>
+        <div class="video-container" id="verify-video-container">
+          <div class="video-lock" id="verify-video-lock">
+            <span class="video-lock-icon">🔒</span>
+            <p>Loading verification video...</p>
+          </div>
+          <div id="verify-video-slot"></div>
+        </div>
+      </div>
+
+      <div class="live-comments">
+        <div class="live-comments-header">
+          <span class="live-dot"></span>
+          <h3>Live comments</h3>
+          <span class="live-count" id="live-count">128 watching</span>
+        </div>
+        <ul class="live-comments-list" id="live-comments-list"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Age denied -->
+  <section id="step-denied" class="step">
+    <div class="form-panel form-panel-center">
+      <div class="denied-icon">18+</div>
+      <h2>Sorry, you must be 18+</h2>
+      <p class="subtitle">My Lotto Kenya is only available to adults.</p>
+    </div>
+  </section>
+
+  <!-- Result popup -->
+  <div class="modal-overlay hidden" id="result-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="result-icon" id="result-icon">🔄</div>
+      <h3 id="result-title">Try Again</h3>
+      <p id="result-message"></p>
+      <button type="button" class="btn btn-pill btn-full" id="modal-action">SPIN AGAIN</button>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p>All winnings on LOTTO are subject to 5% Tax.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
